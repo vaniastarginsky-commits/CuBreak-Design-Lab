@@ -1,0 +1,14 @@
+{
+  "version": "CP10.2 Touch",
+  "base_commit": "7dce34297d24a0340e8991c2bc26d51c4b4f8f58",
+  "base_sha256": "4b06ebd21ae6c3e5e6e400ca061a4b2c4ca472949bd1b26193fec3e5ec51c5eb",
+  "delta": {
+    "file": "delta.json",
+    "bytes": 12446,
+    "sha256": "89b7586cf068f897c14a75f72ea39f979eb2b5b61f8c52d0080a0d4d42889cc6",
+    "git_blob": "b2e678299cbb2837591ca3bb2bd978484631726b"
+  },
+  "bytes": 4326152,
+  "sha256": "bd703b2f799c8f8c7ccc83592ff1f4bbb2a35e2972536021ae137fd2cfcce79d",
+  "status": "Browser candidate; native and physical acceptance open."
+}

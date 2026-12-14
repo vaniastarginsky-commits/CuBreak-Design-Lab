@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>CuBreak EMBER CP10.2 Touch</title><style>body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#17191b;color:#e7e9e8;font:16px system-ui}main{padding:24px;max-width:38ch;text-align:center}h1{color:#ff9858}a{color:#ff9858}progress{width:100%;accent-color:#ff9858}</style></head>
+<body><main><h1>CuBreak · EMBER</h1><p id="status">Загрузка CP10.2 Touch…</p><progress id="progress" max="20" value="0"></progress><p>4,33 МБ · альбомная ориентация</p><a href="../cp10-touch/">Предыдущая версия CP10</a><noscript>Включите JavaScript в браузере.</noscript></main>
+<script>
+(async()=>{let done=0;const status=document.getElementById("status"),progress=document.getElementById("progress");try{
+ const expected="bd703b2f799c8f8c7ccc83592ff1f4bbb2a35e2972536021ae137fd2cfcce79d",baseHash="4b06ebd21ae6c3e5e6e400ca061a4b2c4ca472949bd1b26193fec3e5ec51c5eb",deltaHash="89b7586cf068f897c14a75f72ea39f979eb2b5b61f8c52d0080a0d4d42889cc6";
+ const urls=[...Array.from({length:18},(_,i)=>"../cp09-lite/parts/part-"+String(i).padStart(2,"0")+".txt"),"../cp10-touch/touch_patch.txt","./delta.json"];
+ const parts=await Promise.all(urls.map(async(url)=>{const r=await fetch(url,{cache:"default"});if(!r.ok)throw Error("HTTP "+r.status+" · "+url);const b=new Uint8Array(await r.arrayBuffer());progress.value=++done;return b;}));
+ const patch=parts.pop(),length=parts.reduce((n,p)=>n+p.length,0);if(length!==4317946)throw Error("Неверный размер базы: "+length);const bytes=new Uint8Array(length);let off=0;for(const p of parts){bytes.set(p,off);off+=p.length;}
+ if(!globalThis.crypto?.subtle)throw Error("Требуется HTTPS");const hash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",b)),x=>x.toString(16).padStart(2,"0")).join("");if(await hash(bytes)!==baseHash||await hash(patch)!==deltaHash)throw Error("Контрольная сумма базы или патча не совпала");
+ const decoder=new TextDecoder("utf-8",{fatal:true});let html=decoder.decode(bytes);for(const op of JSON.parse(decoder.decode(patch))){if(typeof op.append==="string"){html+=op.append;continue}const i=html.indexOf(op.old);if(i<0||html.indexOf(op.old,i+op.old.length)>=0)throw Error("Неоднозначный патч");html=html.slice(0,i)+op.new+html.slice(i+op.old.length);}
+ const finalBytes=new TextEncoder().encode(html);if(finalBytes.length!==4326152||await hash(finalBytes)!==expected)throw Error("Контрольная сумма сборки не совпала");
+ document.open();document.write(html);document.close();
+}catch(e){status.textContent="Не удалось загрузить: "+e.message;progress.remove();const a=document.createElement("a");a.href=location.href;a.textContent="Повторить загрузку";status.after(a);}})();
+</script></body></html>
