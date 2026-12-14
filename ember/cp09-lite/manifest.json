@@ -1,0 +1,80 @@
+{
+  "version": "CP09 Lite",
+  "bytes": 4311348,
+  "sha256": "7ae293601707e484bcc7fc54f7603511e9671f95a3bbfe3b89dfc57dec373f35",
+  "parts": [
+    {
+      "file": "parts/part-00.txt",
+      "git_blob": "db79acbefd679057004474e6113bcf5e1dc4ff7c"
+    },
+    {
+      "file": "parts/part-01.txt",
+      "git_blob": "cff8a38f146a21ccfb22bef35b22b38b130894ef"
+    },
+    {
+      "file": "parts/part-02.txt",
+      "git_blob": "a46f1272d1d54d4058c97dcebc75ebda8b436426"
+    },
+    {
+      "file": "parts/part-03.txt",
+      "git_blob": "7804d414d11e312932986b11f3c2e6fb6818af71"
+    },
+    {
+      "file": "parts/part-04.txt",
+      "git_blob": "56727da9ffece91f6aebba637dfc3cf6a9be5be1"
+    },
+    {
+      "file": "parts/part-05.txt",
+      "git_blob": "eb413b9d5a993fb36bff887de829710c6ef4164e"
+    },
+    {
+      "file": "parts/part-06.txt",
+      "git_blob": "9462af40e96deac152b57cfc526b8905ebcc5226"
+    },
+    {
+      "file": "parts/part-07.txt",
+      "git_blob": "c931c7a501d189aa488f9c33b7d02658488ef5c5"
+    },
+    {
+      "file": "parts/part-08.txt",
+      "git_blob": "e61864c12ed0933c23838e0bcdcecd58c994932e"
+    },
+    {
+      "file": "parts/part-09.txt",
+      "git_blob": "d9e5f3aa2ab72aff3fd060aa2dc106ca3919e956"
+    },
+    {
+      "file": "parts/part-10.txt",
+      "git_blob": "d2cd284237919141fffacee3329a8009e52d6bda"
+    },
+    {
+      "file": "parts/part-11.txt",
+      "git_blob": "563a45b60bcca249bf24e2f9ac766b25404f00c9"
+    },
+    {
+      "file": "parts/part-12.txt",
+      "git_blob": "8f418823f7d87f5dd10a3286e5a0965b50144c40"
+    },
+    {
+      "file": "parts/part-13.txt",
+      "git_blob": "0323b35a53b1e55cee51275d31ac4f0a3bb636c0"
+    },
+    {
+      "file": "parts/part-14.txt",
+      "git_blob": "326459df106a62c3c88af7a96b37fd939ff69f10"
+    },
+    {
+      "file": "parts/part-15.txt",
+      "git_blob": "c3d3d3a55a83c4b55e666508aebe4fb30e7cf0a3"
+    },
+    {
+      "file": "parts/part-16.txt",
+      "git_blob": "591fdbb6cdea72d216b23cfe60b421b70ed121ca"
+    },
+    {
+      "file": "parts/part-17.txt",
+      "git_blob": "e2e62044b890fc3662312293ec1d99cdaa552366"
+    }
+  ],
+  "status": "Browser design preview; not native release."
+}
