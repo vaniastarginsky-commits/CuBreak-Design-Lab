@@ -1,0 +1,15 @@
+{
+  "version": "CP10 Touch Moderate",
+  "base": "../cp09-lite/",
+  "base_commit": "3f28bdc871506edfb36a666a78a7f9c54ba763d2",
+  "base_sha256": "7ae293601707e484bcc7fc54f7603511e9671f95a3bbfe3b89dfc57dec373f35",
+  "patch": {
+    "file": "touch_patch.txt",
+    "bytes": 6598,
+    "sha256": "8cdbf129b9d4687380ea6e31ab60ad0a3dcb5a8c02d0cda87d3110e7ecace9d3",
+    "git_blob": "675b90679483082b4453a47321f4c3c711661689"
+  },
+  "bytes": 4317946,
+  "sha256": "4b06ebd21ae6c3e5e6e400ca061a4b2c4ca472949bd1b26193fec3e5ec51c5eb",
+  "status": "Browser design candidate, owner playability review pending."
+}

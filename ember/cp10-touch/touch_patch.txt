@@ -1,0 +1,33 @@
+<style id="cp10-touch-ui">
+/* CP10 Moderate Touch candidate. Preserve Lock02/03 composition, state and parameter IDs. */
+#vr-review-entry{display:none!important} /* duplicate QA entry; UX99 launch remains in the footer */
+#top{gap:6px;padding-inline:12px}#top .transport{gap:6px}#top .transport button{width:54px!important;min-width:54px!important;height:48px;min-height:48px}#top #p02-panic{min-height:48px;padding-inline:11px}#top .tempo input{height:44px}
+.rail03.track{height:92px;min-height:92px;padding:4px 5px;gap:2px}.rail03 .ms button{width:44px;min-width:44px;height:44px;min-height:44px}.rail03levels{width:54px;height:40px;gap:2px}.rail03levels i{width:54px;height:4px}.rail03levels input[type=range]{width:54px;height:27px;min-height:27px}
+#main .p02-clipmode button{min-height:44px}#main .macro .ctl{gap:3px;padding-block:6px}#main .macro .ctl input{height:32px;min-height:32px}
+#main:has(.stepgrid) .lane{height:132px;padding-block:6px;gap:4px}#main:has(.stepgrid) .stepgrid{grid-template-rows:20px repeat(6,minmax(0,1fr));gap:4px}#main:has(.stepgrid) .voice{padding:2px 5px;gap:3px}#main:has(.stepgrid) .voice button{min-height:36px;min-width:27px;padding:0 3px}#main:has(.stepgrid) .voice .vname{align-self:stretch;display:flex;flex-direction:column;justify-content:center;overflow:hidden}#main:has(.stepgrid) .voice .vname br{display:none}#main:has(.stepgrid) .voice .vname small{font-size:10px}#main:has(.stepgrid) .lane button{min-height:36px}#main:has(.stepgrid) .lanegrid>.stack{gap:2px}#main:has(.stepgrid) .lanegrid>.stack small{font-size:10px;line-height:1.15}#main:has(.stepgrid) .voice .vname strong{font-size:11.5px;line-height:1.05}
+#main .p02-lane{height:120px;min-height:120px}#main .p02-bars{height:70px;margin-top:5px}#main .p02-resize{width:min(19px,30%)}#main .p02-toolbar button{min-height:40px;padding-inline:9px}#main .p02-toolbar select{height:40px;min-height:40px}
+#main .r01-row button[onclick*="zoom"],#main .r01-row button[onclick*="Zoom"]{min-height:46px}
+#main .devicecols>.stack>.ctl input[type=range]{height:28px;min-height:28px}#main .a03-controls .ctl{padding-block:5px;gap:3px}#main .a03-controls .ctl input[type=range]{height:30px;min-height:30px}#main .uxc-controls .ctl input[type=range]{height:32px;min-height:32px}#main .a03-row:has(button[onclick*="loopOp"]) button{min-height:46px}#main .a03-row:has(button[onclick*="loopOp"]) input[type=range]{height:30px;min-height:30px}#main .vgrid .ctl input[type=range]{height:28px;min-height:28px}#main .vgrid .ctl{gap:1px;padding-block:3px}
+#main .m07 input[type=range]:not([aria-label="Attack ms"],[aria-label="Release ms"],[aria-label="Input gain dB"]){min-height:28px}
+.m05-grid .strip{grid-template-rows:42px 126px 42px minmax(0,1fr) 23px 49px}.m05-grid .strip:has(.insert-review-list){grid-template-rows:42px 232px 42px minmax(0,1fr) 23px 49px}.m05-grid .striphead .m05-detail-mini{min-width:42px;min-height:40px}.m05-grid .m05-send{min-height:43px}.m05-grid .m05-send input{height:32px;min-height:32px}.m05-grid .m05-send button{min-height:40px}.m05-grid .panrow input{height:40px;min-height:40px}.m05-grid .m05-throws button{min-height:36px}
+#main .fx09-auxrow input[type=range]{height:40px;min-height:40px}#main .fx09-auxrow button{min-height:40px}.row.panel.pad>.fx09-shared input[type=range]{height:40px;min-height:40px}.row.panel.pad>.fx09-shared button{min-height:44px}#floatwin .windowbar button{min-height:40px}
+#main [data-cp10-zoom]{min-height:46px;border-color:#956647;color:#ffb889}
+/* Keep dense comparison grids, graphical handles and secondary pages unchanged where expanding would overlap. */
+</style>
+<script id="cp10-touch-runtime">
+(()=>{'use strict';
+ const shadowCSS=`.play-controls{grid-template-columns:72px 72px minmax(0,1fr);gap:5px}.play-controls button,#level{min-height:48px;height:48px}.side{gap:2px}.side #arp,.side #rate,.side #direction{min-height:48px;height:48px}.side .arpviz{min-height:20px}.tools #octDown,.tools #octUp{min-width:48px}.modes .mode{min-height:48px}.play-bottom{padding-top:4px}`;
+ const hdCSS=`.param input[type=range]{height:36px!important;min-height:36px!important}.param{gap:0!important;padding-block:2px!important}.param .plabel{line-height:11px!important}.param output{line-height:16px!important}.param:has(input:disabled) input{height:25px!important;min-height:25px!important}`;
+ const frameCSS=`.param input[type=range]{height:38px!important;min-height:38px!important}.param{gap:1px!important;padding-block:3px!important}.param .plabel{line-height:12px!important}.param output{line-height:18px!important}`;
+ const compactCSS=`.param{touch-action:none}.body>.controls>.param input[type=range]{height:27px!important;min-height:27px!important}.body>.controls>.param{grid-template-rows:minmax(13px,auto) minmax(27px,auto)!important;padding-block:1px!important;gap:0!important}`;
+ function put(root,css){if(!root||root.querySelector('#cp10-touch-inner'))return;let style=(root.ownerDocument||root).createElement('style');style.id='cp10-touch-inner';style.textContent=css;root.append(style)}
+ function frame(f){try{let d=f.contentDocument;if(!d?.head||!d.body?.querySelector('.param'))return;put(d.head,f.closest('#floatwin')?compactCSS:f.matches('[data-fx06-hd]')?hdCSS:frameCSS)}catch(e){console.warn('CP10 iframe style skipped',e.message)}}
+ function refresh(){for(let b of document.querySelectorAll('#main .r01-row button')){if(b.textContent.trim()==='Touch grid'||b.textContent.trim()==='Overview')b.dataset.cp10Zoom='1'}let host=document.getElementById('ember-play-surface');if(host?.shadowRoot)put(host.shadowRoot,shadowCSS);for(let f of document.querySelectorAll('iframe[data-fx06-hd],iframe[data-fx09-classic]'))frame(f);
+   // Reuse CP05 existing card gesture only for one-range cards with no special pointer lifecycle.
+   for(let c of document.querySelectorAll('#main .ctl,#modal .ctl,#floatwin .ctl')){let a=c.querySelectorAll('input,button,select,textarea,[role=button],[role=slider]');if(a.length===1&&a[0].matches('input[type=range]:not(:disabled)')&&!a[0].hasAttribute('onpointerdown')&&!a[0].hasAttribute('onpointerup')&&!c.closest('.m07'))c.dataset.cp05Hit='1';}
+ }
+ document.addEventListener('load',e=>{if(e.target instanceof HTMLIFrameElement&&e.target.matches('[data-fx06-hd],[data-fx09-classic]'))frame(e.target)},true);
+ let queued=false;const schedule=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh()})};new MutationObserver(schedule).observe(document.getElementById('app'),{childList:true,subtree:true});refresh();
+ window.emberTouch10={refresh,version:'CP10 Moderate'};
+})();
+</script>

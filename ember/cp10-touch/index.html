@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="dark"><title>CuBreak EMBER CP10 Touch Moderate</title><style>body{margin:0;display:grid;place-items:center;min-height:100dvh;background:#17191b;color:#e7e9e8;font:16px system-ui}main{padding:24px;max-width:38ch;text-align:center}h1{color:#ff9858}a{color:#ff9858}progress{width:100%;accent-color:#ff9858}</style></head>
+<body><main><h1>CuBreak · EMBER</h1><p id="status">Загрузка CP10 Touch Moderate…</p><progress id="progress" max="19" value="0"></progress><p>4,32 МБ · альбомная ориентация</p><a href="../cp09-lite/">Предыдущая версия CP09 Lite</a><noscript>Включите JavaScript в браузере.</noscript></main>
+<script>
+(async()=>{let done=0;const status=document.getElementById("status"),progress=document.getElementById("progress");try{
+ const expected="4b06ebd21ae6c3e5e6e400ca061a4b2c4ca472949bd1b26193fec3e5ec51c5eb";
+ const urls=[...Array.from({length:18},(_,i)=>"../cp09-lite/parts/part-"+String(i).padStart(2,"0")+".txt"),"./touch_patch.txt"];
+ const parts=await Promise.all(urls.map(async(url)=>{const r=await fetch(url,{cache:"default"});if(!r.ok)throw Error("HTTP "+r.status+" · "+url);const b=new Uint8Array(await r.arrayBuffer());progress.value=++done;return b;}));
+ const length=parts.reduce((n,p)=>n+p.length,0);if(length!==4317946)throw Error("Неверный размер: "+length);const bytes=new Uint8Array(length);let off=0;for(const p of parts){bytes.set(p,off);off+=p.length;}
+ if(!globalThis.crypto?.subtle)throw Error("Требуется HTTPS");const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),x=>x.toString(16).padStart(2,"0")).join("");if(hash!==expected)throw Error("Контрольная сумма не совпала");
+ const html=new TextDecoder("utf-8",{fatal:true}).decode(bytes);document.open();document.write(html);document.close();
+}catch(e){status.textContent="Не удалось загрузить: "+e.message;progress.remove();const a=document.createElement("a");a.href=location.href;a.textContent="Повторить загрузку";status.after(a);}})();
+</script></body></html>
