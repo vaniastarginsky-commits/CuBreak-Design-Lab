@@ -1,0 +1,65 @@
+<style>
+#modal.cp08.hardware1011{inset:0;z-index:1200;padding:0 15px 0;background:#171b1d;gap:0}
+#modal.cp08.hardware1011>.heading{height:65px;min-height:65px;padding:0 0 0 0}
+#modal.cp08.hardware1011>.s08{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 57px;column-gap:10px;row-gap:0}
+#modal.cp08.hardware1011 .s08nav{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:5px;padding-top:0}
+#modal.cp08.hardware1011 .s08nav button{min-height:49px;flex:none;text-align:left;padding:0 12px}
+#modal.cp08.hardware1011 .s08nav button:last-child{margin-top:auto}
+#modal.cp08.hardware1011 .s08cols{grid-column:2;grid-row:1;min-height:0}
+#modal.cp08.hardware1011 .s08footer{grid-column:1 / -1;grid-row:2;min-height:57px}
+</style>
+<script>
+(()=>{
+const prev=window.settings1010Show
+const modalEl=document.getElementById('modal')
+function hardware(){
+  ember08.open('Hardware')
+  modalEl.classList.add('hardware1011')
+}
+function exit(){
+  modalEl.classList.remove('hardware1011')
+  if(S.modal==='cp08settings')closeModal()
+}
+window.settings1010Show=function(k){if(k==='Hardware')return hardware();exit();return prev(k)}
+const obs=new MutationObserver(()=>{
+  for(const frame of document.querySelectorAll('iframe.screen1010')){
+    if(frame.dataset.hardware1011)return
+    const install=()=>{
+      if(!frame.contentDocument||frame.dataset.hardware1011)return
+      frame.dataset.hardware1011='1'
+      frame.contentDocument.addEventListener('click',e=>{
+        const b=e.target.closest('.nav button')
+        if(b?.textContent.trim()==='Hardware'){
+          e.preventDefault();e.stopImmediatePropagation();hardware()
+        }
+      },true)
+      if(frame.title.endsWith('Interface')){
+        const d=frame.contentDocument
+        const theme=d.getElementById('themeDialog')
+        if(theme){
+          const note=d.createElement('small')
+          note.textContent='Миниатюры показывают реальные цвета каждой палитры. Светлая схема — Porcelain.'
+          note.style.cssText='display:block;color:var(--mut);padding:2px 0 8px'
+          const title=theme.querySelector('.themebody h3')
+          title?.after(note)
+        }
+      }
+    }
+    frame.addEventListener('load',install,{once:true})
+    install()
+  }
+})
+obs.observe(document.getElementById('app'),{childList:true})
+for(const frame of document.querySelectorAll('iframe.screen1010'))frame.dispatchEvent(new Event('load'))
+modalEl.addEventListener('click',e=>{
+ if(!modalEl.classList.contains('hardware1011'))return
+ const b=e.target.closest('.s08nav button')
+ if(b && b.textContent.trim()!=='Hardware'){
+  e.preventDefault();e.stopImmediatePropagation()
+  const k={'MIDI':'MIDI','Sync':'Sync'}[b.textContent.trim()]||b.textContent.trim()
+  window.settings1010Show(k)
+ }
+},true)
+new MutationObserver(()=>{if(modalEl.classList.contains('hidden'))modalEl.classList.remove('hardware1011')}).observe(modalEl,{attributes:true,attributeFilter:['class']})
+})()
+</script>

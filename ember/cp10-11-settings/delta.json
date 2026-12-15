@@ -1,0 +1,1 @@
+[{"old": "const oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}", "new": "window.settings1010Show=show\nconst oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}"}]
