@@ -1,1 +1,1 @@
-[{"old": "const oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}", "new": "window.settings1010Show=show\nconst oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}"}]
+[{"old": "const oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}", "new": "window.settings1010Show=show\nconst oldNav=nav\nnav=function(p){if(active)hide();return oldNav(p)}"}, {"old": "if(key==='Hardware')preferences(key);else if(k===key&&key==='MIDI')", "new": "if(key==='Hardware')parent.hardware1011();else if(k===key&&key==='MIDI')"}]

@@ -21,6 +21,7 @@ function exit(){
   if(S.modal==='cp08settings')closeModal()
 }
 window.settings1010Show=function(k){if(k==='Hardware')return hardware();exit();return prev(k)}
+window.hardware1011=hardware
 const obs=new MutationObserver(()=>{
   for(const frame of document.querySelectorAll('iframe.screen1010')){
     if(frame.dataset.hardware1011)return
