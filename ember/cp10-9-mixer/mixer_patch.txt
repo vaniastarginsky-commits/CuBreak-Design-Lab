@@ -1,0 +1,80 @@
+<style>
+.mix109>.belt109{grid-column:span 5;min-height:0;min-width:0;display:flex;gap:6px;overflow:hidden;touch-action:none;overscroll-behavior:none;user-select:none}
+.belt109>.strip{flex:0 0 calc((100% - 24px)/5)}
+.belt109>.add109{flex:0 0 60px;font:300 34px Arial;color:var(--a);background:var(--p);border:1px dashed var(--line);padding:0}
+#opts109{background:var(--p);color:var(--fg);border:1px solid var(--line);padding:20px;border-radius:8px;width:530px}
+#opts109::backdrop{background:#080a0cbc}
+#opts109 section{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:15px 0}
+#opts109 button{min-height:51px}
+#opts109 h1{font-size:19px;margin:0}
+#opts109 small{color:var(--mut)}
+</style>
+<script>
+(()=>{
+const M=emberMixer05,opts=document.createElement('dialog')
+opts.id='opts109';document.body.append(opts)
+const actions={MIX:()=>M.mainMode('MIX'),SENDS:()=>M.mainMode('SENDS'),INSERTS:()=>M.mainMode('INSERTS'),Snapshots:M.openSnapshots,Metering:M.metering,Map:M.mapping,Fine:M.toggleFine,Undo:()=>M.undo(),Redo:()=>M.undo(true),'Global Settings':()=>original('settings'),Back:()=>{}}
+function show(){
+ let btn=k=>`<button data-op="${k}" class="${k===S.mixMode||k==='Fine'&&S.mixer05.fine?'on':''}">${k}</button>`
+ opts.innerHTML=`<div class="row"><h1>Mixer</h1><div class="spacer"></div>${btn('Back')}</div><section>${Object.keys(actions).slice(0,9).map(btn).join('')}</section><div class="row"><small>Meters offline · gain dB</small><div class="spacer"></div>${btn('Global Settings')}</div>`
+ opts.showModal()
+}
+opts.onclick=e=>{let k=e.target.dataset.op;if(k){opts.close();actions[k]()}else if(e.target===opts){let r=opts.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)opts.close()}}
+const original=modal
+modal=function(x){if(x==='settings'&&S.page==='Mixer'&&!S.modal)return show();return original(x)}
+let index=0,last,count=0,oldSel,offset=0
+window.mixStart109=()=>S===last?index:S.mixBank*5
+function bind(b){
+ if(b.bound)return
+ b.bound=true
+ let w=()=>b.firstElementChild.offsetWidth+6,max=()=>Math.max(0,b.scrollWidth-b.clientWidth),scale=()=>b.getBoundingClientRect().width/b.offsetWidth
+ function go(x,smooth=false){
+  offset=Math.max(0,Math.min(max(),x))
+  index=Math.min(Math.max(0,S.tracks.length-5),Math.round(offset/w()))
+  S.mixBank=Math.floor(index/5)
+  b.scrollTo({left:offset,behavior:smooth&&!matchMedia('(prefers-reduced-motion: reduce)').matches?'smooth':'instant'})
+ }
+ if(last!==S){last=S;offset=S.mixBank*5*w()}
+ else if(count<S.tracks.length)offset=max()
+ else if(oldSel!==S.sel){
+  let n=S.tracks.findIndex(t=>t.id===S.sel)
+  if(n>=0&&(n*w()<offset-2||(n+1)*w()-6>offset+b.clientWidth+2))offset=Math.max(0,n-4)*w()
+ }
+ count=S.tracks.length;oldSel=S.sel;go(offset)
+ let drag,timer,block=0
+ function snap(x){let n=Math.max(0,count-5)*w();go(x>n+(max()-n)*.45?max():Math.round(x/w())*w(),true)}
+ b.onwheel=e=>{if(e.ctrlKey||e.target.closest('input'))return;e.preventDefault();let d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;go(b.scrollLeft+d*(e.deltaMode?30:1)/scale());clearTimeout(timer);timer=setTimeout(()=>{if(b.isConnected)snap(b.scrollLeft)},140)}
+ b.onkeydown=e=>{if(e.target!==b)return;let x={ArrowLeft:offset-w(),ArrowRight:offset+w(),Home:0,End:max()}[e.key];if(x!=null){e.preventDefault();snap(x)}}
+ b.addEventListener('pointerdown',e=>{
+  block=0
+  if(e.button!==0||drag||e.target.closest('input,[data-m05-throw]'))return
+  clearTimeout(timer)
+  let f=e.target.closest('[data-m05-fader]')
+  if(f)e.stopPropagation()
+  drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,start:b.scrollLeft,f,e}
+ },true)
+ b.addEventListener('pointermove',e=>{
+  let d=drag;if(!d||d.id!==e.pointerId)return
+  let x=e.clientX-d.x,y=e.clientY-d.y
+  if(!d.pan){
+   if(Math.max(Math.abs(x),Math.abs(y))<7)return
+   if(Math.abs(y)>=Math.abs(x)){drag=null;if(d.f)M.fader({button:0,pointerId:e.pointerId,clientY:S.mixer05.fine||d.e.shiftKey?d.e.clientY:e.clientY,shiftKey:d.e.shiftKey,preventDefault:()=>e.preventDefault()},d.f.dataset.m05Fader,d.f);return}
+   d.pan=true;b.setPointerCapture(d.id)
+  }
+  go(d.start-x/scale())
+ },true)
+ function end(e){
+  let d=drag;if(!d||d.id!==e.pointerId)return
+  drag=null
+  if(d.pan){block=performance.now()+400;let dx=(d.x-e.clientX)/scale();snap(e.type==='pointercancel'?d.start:d.start+dx+(e.timeStamp-d.t<240?dx*.55:0))}
+  else if(d.f&&e.type==='pointerup'&&!S.mixer05.fine&&!d.e.shiftKey){let r=d.f.getBoundingClientRect(),m=18*r.height/d.f.offsetHeight;M.level(d.f.dataset.m05Fader,Math.round(100*(1-(d.y-r.top-m)/(r.height-2*m))))}
+ }
+ for(let k of ['pointerup','pointercancel'])b.addEventListener(k,end,true)
+ b.addEventListener('pointerleave',e=>{if(drag?.id===e.pointerId&&!drag.pan)drag=null})
+ b.addEventListener('click',e=>{if(performance.now()<block&&e.detail){e.preventDefault();e.stopImmediatePropagation()}},true)
+}
+const update=()=>{let b=document.querySelector('.belt109');if(b)bind(b)}
+new MutationObserver(update).observe(document.getElementById('main'),{childList:true})
+update()
+})()
+</script>

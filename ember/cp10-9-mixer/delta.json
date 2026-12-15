@@ -1,0 +1,10 @@
+[
+  {
+    "old": "function mixer(){let a=cfg(),bank=Math.min(S.mixBank,Math.max(0,Math.ceil(S.tracks.length/5)-1)),c=S.tracks.slice(bank*5,bank*5+5);S.mixBank=bank;while(c.length<5)c.push(null);c.push(...S.buses);return heading('Mixer','Insert → PRE → Fader → POST → Master',tabs(['MIX','SENDS','INSERTS'],S.mixMode,'emberMixer05.mainMode')+B('‹','emberMixer05.mixBank(-1)')+`<small>${bank+1}/${Math.ceil(S.tracks.length/5)}</small>`+B('›','emberMixer05.mixBank(1)')+B('Snapshots',\"emberMixer05.openSnapshots()\")+B('+ Channel',\"modal('addtrack')\"))+`<div class=\"mixgrid m05-grid\">${c.map(x=>x?stripHTML(x,'MIX',S.sel):'<div class=\"panel m05-empty\">EMPTY</div>').join('')}</div><div class=\"row m05-footer\"><span class=\"caption\">STEREO METERS · OFFLINE · GAIN dB ≠ dBFS</span><div class=\"spacer\"></div>${B('Metering',\"emberMixer05.metering()\")}${B('Map',\"emberMixer05.mapping()\")}${B('Fine','emberMixer05.toggleFine()',a.fine)}${B('Undo','emberMixer05.undo()')}${B('Redo','emberMixer05.undo(true)')}</div>`}",
+    "new": "function mixer(){\n cfg()\n const mode=S.mixMode||'MIX',strip=x=>stripHTML(x,mode,S.sel)\n return `<div class=\"mixgrid m05-grid mix109\">\n <div class=\"belt109\" tabindex=\"0\" aria-label=\"Mixer channels\">${S.tracks.map(strip).join('')}<button class=\"add109\" aria-label=\"Add channel\" onclick=\"modal('addtrack')\">+</button></div>\n ${S.buses.map(strip).join('')}</div>`\n}"
+  },
+  {
+    "old": "let cs=S.tracks.slice(S.mixBank*5,S.mixBank*5+5);if(mode=",
+    "new": "let start=window.mixStart109?.()??S.mixBank*5,cs=S.tracks.slice(start,start+5);if(mode="
+  }
+]
