@@ -1,0 +1,33 @@
+<style id="cp103-focus-ui">
+/* CP10.3 experimental progressive disclosure, no new model or hardware mapping. */
+#app button.cp103-fold{border-color:#8d634b;color:#ffb88a;min-width:100px;white-space:nowrap;flex-shrink:0}
+#app [data-cp103-folded="1"]{display:none!important}
+#cp04-drum-tools #cp04-view8,#cp04-drum-tools #cp04-view16{min-width:44px}
+#cp04-drum-tools #cp04-half{min-width:50px}
+#cp04-drum-tools #cp04-pads,#cp04-drum-tools #cp04-drum-mix{min-width:64px}
+#app .cp103-row[data-cp103-open="0"]>button:not([data-cp103-folded="1"]){min-width:60px}
+#app .cp103-row[data-cp103-open="0"]>button.cp103-fold{min-width:128px}
+</style>
+<script id="cp103-focus-runtime">
+(()=>{'use strict';
+const state=new Map();let previousPage='';
+const scope=()=>{try{return String(S.page)+'|'+String(S.modal||'')+'|'+String(S.sel||'')+'|'+String(S.vBank||'')}catch(e){return ''}};
+function setup(row,items,key,label){
+ if(!row||items.length<2||items.some(x=>x.parentElement!==row))return;
+ const prior=row.querySelector(':scope > button.cp103-fold');
+ if(prior)return;
+ const b=document.createElement('button');b.type='button';b.className='cp103-fold';b.dataset.cp103Key=key;b.setAttribute('aria-label',label+' actions');b.setAttribute('aria-controls','cp103-'+key);items[0].before(b);
+ // Original elements remain in their original parent, with original onclick and state.
+ row.classList.add('cp103-row');row.id ||= 'cp103-'+key;
+ b.setAttribute('aria-controls',row.id);
+ const set=()=>{const open=!!state.get(key);row.dataset.cp103Open=open?'1':'0';b.textContent=label+(open?' ▴':' ▾');b.setAttribute('aria-expanded',String(open));for(const e of items){e.dataset.cp103Folded=open?'0':'1';e.setAttribute('aria-hidden',String(!open));if(open){if(e.dataset.cp103Tab!==undefined){const old=e.dataset.cp103Tab;if(old==='')e.removeAttribute('tabindex');else e.setAttribute('tabindex',old);delete e.dataset.cp103Tab}}else{if(e.dataset.cp103Tab===undefined)e.dataset.cp103Tab=e.getAttribute('tabindex')??'';e.tabIndex=-1}}};
+ b.addEventListener('click',()=>{state.set(key,!state.get(key));set()});set();
+}
+function refresh(){const page=scope();if(page!==previousPage){state.clear();previousPage=page}
+ const drum=document.querySelector('#main #cp04-drum-tools');if(drum)setup(drum,[drum.querySelector('#cp04-kit'),drum.querySelector('#cp04-bus')].filter(Boolean),'drum','Kit / Bus');
+ for(const row of document.querySelectorAll('#main .v04-graph>.row,#main .v04-graph .row,#modal .v04-graph .row')){let items=[...row.children].filter(e=>e.tagName==='BUTTON'&&/^emberVital04\.curveAction\('(Invert|Mirror|Shift|Smooth|Copy|Paste)'\)/.test(e.getAttribute('onclick')||''));if(items.length===6)setup(row,items,'vital','Transform')}
+ for(const row of document.querySelectorAll('#main .m07editor>.row,#modal .m07editor>.row')){let items=[...row.children].filter(e=>e.tagName==='BUTTON'&&/^emberMOD07\.curveTransform\(/.test(e.getAttribute('onclick')||''));if(items.length===9)setup(row,items,'curve','Transform')}
+}
+let queued=false;const schedule=()=>{if(queued)return;queued=true;queueMicrotask(()=>{queued=false;refresh()})};new MutationObserver(schedule).observe(document.getElementById('app'),{childList:true,subtree:true});refresh();window.emberFocus103={refresh,version:'CP10.3 Focus candidate'};
+})();
+</script>
