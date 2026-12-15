@@ -1,0 +1,2 @@
+# CP10.16 — PLAY Dual Zone
+Owner approved R1 presentation on 2026-12-15; consolidated CP10.15 + exact R1 openPlay. No other preview source bytes changed. CP10.15 rollback remains at ../cp10-15-pan/. Final standalone HTML: 4549024 bytes, SHA256 6ccef2ba81c348956fd789719ef68b99e130997f698db1bc60527a7116225ddc. Loader verifies all previous checkpoints, CP10.15 exact bytes, PLAY source and final SHA before writing. Browser model, no native audio/MIDI/physical acceptance. No native source in public tree.
