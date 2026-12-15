@@ -1,0 +1,67 @@
+
+<script>
+(()=>{
+'use strict';
+const app=document.getElementById('app'), modalEl=document.getElementById('modal');
+const docs=JSON.parse(document.getElementById('settings1012docs').textContent);
+const labels={Audio:'Audio',MIDI:'MIDI',Controllers:'Controllers',Sync:'Sync',Hardware:'Hardware',Interface:'Interface',System:'System',Diagnostics:'Diagnostics ↗'};
+const frames=new Map(), copy=x=>JSON.parse(JSON.stringify(x));
+const settings={};let active='',last='Audio',palette=null,appliedTheme=null;
+const old={modal,nav,closeModal};
+function paint(){if(!palette)return;const vars={bg:palette.bg,rail:palette.panel,p:palette.panel,p2:palette.raised,line:palette.border,fg:palette.text,mut:palette.muted,a:palette.accent,onAccent:palette.onAccent};if(appliedTheme==='ember'){for(const k of Object.keys(vars))app.style.removeProperty('--'+k);app.classList.remove('cp08theme')}else{for(const [k,v] of Object.entries(vars))if(v)app.style.setProperty('--'+k,v);app.classList.add('cp08theme')}}
+function hide(){for(const f of frames.values())f.hidden=true;app.classList.remove('settings1012-open');active=''}
+function exitHardware(){if(S.modal==='cp08settings'&&modalEl.classList.contains('settings1012-hardware')){ember08.closeSub();old.closeModal();}modalEl.classList.remove('settings1012-hardware');paint()}
+function leave(){hide();exitHardware()}
+function apply(k,v){settings[k]=copy(v);if(k==='Audio'){S.settings.rate=v.sr+' kHz';S.settings.usb=v.ind?'Independent / SRC':'Native coupled';S.settings.period=String(v.period);renderTop()}
+if(k==='Sync'){S.settings.clock=v.external?'External MIDI':'Internal';S.settings.quant=v.quant;if(v.external)S.play=false;renderTop()}
+if(k==='Interface'){appliedTheme=v.prefs.theme;palette=copy(v.palette);paint()}}
+function meta(){return {settings:copy(settings),rate:S.settings.rate,clock:S.settings.clock,quant:S.settings.quant}}
+// Runs in the original document's realm, with its own lexical state and handlers intact.
+function child(k){const P=parent.settings1012,M=P.meta(),q=s=>document.querySelector(s),qa=s=>[...document.querySelectorAll(s)],cp=x=>JSON.parse(JSON.stringify(x));
+const nav=q('.nav'),bar=q('header + div');if(!nav||!bar)throw Error('Original Settings shell missing');
+const labels=P.labels;nav.replaceChildren();for(const [key,title] of Object.entries(labels)){if(key==='Diagnostics'){const sp=document.createElement('div');sp.className='spacer';nav.append(sp)}const b=document.createElement('button');b.textContent=title;if(k===key){b.className='active';b.setAttribute('aria-current','page')}b.onclick=()=>{if(k===key&&k==='MIDI')setMode('all');else if(k!==key)P.show(key)};nav.append(b)}
+const back=[...bar.querySelectorAll('button')].find(b=>/Back/i.test(b.textContent));if(!back)throw Error('Original Back missing');back.disabled=false;back.onclick=()=>P.leave();
+for(const el of qa('footer span')){const name=el.textContent.trim();if(!['Perform','Sequencer','Sample','Device','Mixer','MOD','FX'].includes(name))continue;el.style.cursor='pointer';el.tabIndex=0;el.setAttribute('role','button');el.onclick=()=>P.navigate(name);el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();el.click()}}}
+const prior=M.settings[k];
+if(k==='Audio'){
+ const per=q('#period'),segs=qa('.seg');const read=()=>({sr,ind,period:per.value,device:q('#d1').classList.contains('active')?1:0,io:qa('.channel input').map(x=>x.checked)});
+ const restore=a=>{rate(a.sr,segs[0].children[a.sr===96?1:0]);mode(a.ind,segs[1].children[a.ind?1:0]);if([...per.options].some(o=>o.value===String(a.period)))per.value=a.period;choose(a.device);qa('.channel input').forEach((x,i)=>x.checked=a.io[i]);update()};
+ let saved=prior||read();if(prior)restore(prior);const applyBtn=qa('button').find(b=>b.textContent.trim()==='Apply'),cancelBtn=qa('button').find(b=>b.textContent.trim()==='Cancel'&&b.closest('.foot'));applyBtn.onclick=()=>{saved=read();P.apply(k,saved);q('#status').textContent='Request saved in preview · no hardware changes'};cancelBtn.onclick=()=>{restore(saved);q('#status').textContent='Draft discarded'};
+}else if(k==='MIDI'){if(prior){saved=cp(prior.routes);draft=cp(saved);positions=cp(prior.positions);render()}const fn=apply;apply=function(){fn();P.apply(k,{routes:saved,positions})}}
+else if(k==='Controllers'){if(prior){saved=cp(prior);draft=cp(saved);refresh()}const b=q('#apply'),fn=b.onclick;b.onclick=e=>{fn.call(b,e);P.apply(k,saved)};const m=q('#midi');if(m)m.onclick=()=>P.show('MIDI')}
+else if(k==='Sync'){if(prior)saved=cp(prior);else {saved.external=M.clock!=='Internal';saved.quant=M.quant}draft=cp(saved);render();const b=q('#apply'),fn=b.onclick;b.onclick=e=>{fn.call(b,e);P.apply(k,saved)};const patch=q('#patch');if(patch)patch.onclick=()=>P.show('MIDI')}
+else if(k==='Interface'){if(prior){applied=cp(prior.prefs);draft=cp(applied);render()}const b=q('#apply'),fn=b.onclick;b.onclick=e=>{fn.call(b,e);P.apply(k,{prefs:applied,palette:palette()})}}
+const style1013=document.createElement('style');style1013.id='settings1013-common';style1013.textContent="\n.nav{display:flex!important;flex-direction:column!important;gap:5px!important;min-height:0}\n.nav>button{box-sizing:border-box!important;width:200px!important;height:49px!important;min-height:49px!important;max-height:49px!important;flex:0 0 49px!important;padding:0 12px!important;text-align:left!important;font:400 15px Arial,sans-serif!important;border-radius:4px!important;white-space:nowrap!important}\n.nav>.spacer{flex:1 1 0!important;min-height:0}\n:root:not([data-settings-theme]) .nav>button,:root[data-settings-theme=\"ember\"] .nav>button{background:#272d30!important;border:1px solid #3c4549!important;color:#e5e7e8!important}\n:root:not([data-settings-theme]) .nav>button[aria-current=page],:root[data-settings-theme=\"ember\"] .nav>button[aria-current=page]{background:#382b23!important;border-color:#9b633b!important;color:#ff9858!important}\n:root[data-settings-theme=\"ember\"],:root[data-settings-theme=\"ember\"] .app{--bg:#171b1d!important;--panel:#202527!important;--raised:#272d30!important;--line:#3c4549!important;--txt:#e5e7e8!important;--mut:#a7b0b3!important;--a:#ff9858!important}\n:root[data-settings-theme=\"ember\"] .section,:root[data-settings-theme=\"ember\"] .preview{background:#1b2022!important;border-color:#353e42!important}\n";document.head.append(style1013);
+if(k==='Interface'){const previousPalette1013=applyPalette;applyPalette=function(){previousPalette1013();document.documentElement.dataset.settingsTheme=draft.theme};document.documentElement.dataset.settingsTheme=draft.theme}
+window.settings1012Ready=true;
+}
+function show(k){if(!Object.hasOwn(labels,k))return; if(k==='Hardware'){hide();exitHardware();active=last=k;app.classList.add('settings1012-open');ember08.open('Hardware');modalEl.classList.add('settings1012-hardware');return}
+ exitHardware();hide();active=last=k;app.classList.add('settings1012-open');let f=frames.get(k);if(!f){f=document.createElement('iframe');f.className='settings1012-frame';f.title='Settings · '+k;let doc=docs[k],at=doc.lastIndexOf('</body>');if(at<0)at=doc.lastIndexOf('</html>');if(at<0)throw Error('Original document closing tag missing');f.srcdoc=doc.slice(0,at)+'<script>('+child.toString()+')('+JSON.stringify(k)+');<'+'/script>'+doc.slice(at);frames.set(k,f);app.append(f)}f.hidden=false;f.focus()}
+function navigate(p){leave();return old.nav(p)}
+window.settings1012={labels,show,leave,navigate,apply,meta,active:()=>active};
+modal=function(x){if(active){if(x==='settings'){leave();return}leave()}if(!S.modal&&x==='settings'&&S.page!=='Mixer')return show(last);if(!S.modal&&['hub','midirt'].includes(x))return show('MIDI');if(!S.modal&&x==='diagnostics')return show('Diagnostics');if(!S.modal&&['appearance','theme'].includes(x))return show('Interface');return old.modal(x)};
+nav=function(p){if(active)return navigate(p);return old.nav(p)};
+closeModal=function(){if(active==='Hardware'&&modalEl.classList.contains('settings1012-hardware')&&!document.getElementById('s08shade')){leave();return}return old.closeModal()};
+document.addEventListener('click',e=>{const menu=e.target.closest('#opts109 [data-op="Global Settings"]');if(menu){e.preventDefault();e.stopImmediatePropagation();document.getElementById('opts109').close();show(last);return}if(active==='Hardware'&&modalEl.classList.contains('settings1012-hardware')){const b=e.target.closest('.s08nav[aria-label="Settings pages"] button');if(b&&b.textContent.trim()!=='Hardware'){e.preventDefault();e.stopImmediatePropagation();show(b.textContent.trim())}}},true);
+// Hardware uses the same existing controls; only its Settings navigation geometry changes.
+const observer=new MutationObserver(()=>{if(active==='Hardware'&&modalEl.classList.contains('hidden')){modalEl.classList.remove('settings1012-hardware');hide();paint()}});observer.observe(modalEl,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+<style id="settings1013-hardware-style">
+#modal.cp08.settings1012-hardware:not(.hidden){padding-top:15px!important;padding-bottom:15px!important}
+#modal.cp08.settings1012-hardware>.s08{grid-template-rows:minmax(0,1fr) 44px!important;gap:8px 10px!important}
+#modal.cp08.settings1012-hardware .s08nav{grid-row:1 / -1!important;gap:5px!important;align-self:stretch!important;min-height:0!important}
+#modal.cp08.settings1012-hardware .s08nav>button{box-sizing:border-box!important;width:200px!important;height:49px!important;min-height:49px!important;max-height:49px!important;flex:0 0 49px!important;padding:0 12px!important;text-align:left!important;font:400 15px Arial,sans-serif!important;white-space:nowrap!important;border-radius:4px!important;background:#272d30!important;border:1px solid #3c4549!important;color:#e5e7e8!important}
+#modal.cp08.settings1012-hardware .s08nav>button.on{background:#382b23!important;border-color:#9b633b!important;color:#ff9858!important}
+#modal.cp08.settings1012-hardware .s08footer{grid-column:2!important}
+#modal.cp08.settings1012-hardware .s08cols>.panel{background:#202527!important;border-color:#343d40!important}
+#modal.cp08.settings1012-hardware .s08nav>button:last-child::after{content:' ↗'}
+</style>
+
+<style id="cp1015-center-pan">
+/* Pan/balance are bipolar display controls, not unipolar level controls. The existing value and input handlers remain unchanged. Exclude waveform viewport panning. */
+#app input[type=range]:is([aria-label="Pan" i],[aria-label$=" pan" i]:not([aria-label="Wave pan" i]),[aria-label="AUX return balance" i],[data-key="Pan" i])::-webkit-slider-runnable-track{background:linear-gradient(to right,#465055 0 min(50%,var(--fill03,50%)),#b78460 min(50%,var(--fill03,50%)) max(50%,var(--fill03,50%)),#465055 max(50%,var(--fill03,50%)) 100%)}
+#app input[type=range]:is([aria-label="Pan" i],[aria-label$=" pan" i]:not([aria-label="Wave pan" i]),[aria-label="AUX return balance" i],[data-key="Pan" i])::-moz-range-track{background:linear-gradient(to right,#465055 0 min(50%,var(--fill03,50%)),#b78460 min(50%,var(--fill03,50%)) max(50%,var(--fill03,50%)),#465055 max(50%,var(--fill03,50%)) 100%)}
+#app input[type=range]:is([aria-label="Pan" i],[aria-label$=" pan" i]:not([aria-label="Wave pan" i]),[aria-label="AUX return balance" i],[data-key="Pan" i])::-moz-range-progress{background:transparent}
+</style>

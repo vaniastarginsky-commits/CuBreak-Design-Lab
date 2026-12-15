@@ -1,0 +1,11 @@
+{
+  "version": "CP10.15",
+  "baseline": "CP10.9",
+  "baseline_sha256": "d79a88186889a58e513304450efe96c2c154d2d8245d4e1e1c3946514cc69ddf",
+  "local_CP10_14_sha256": "673d4f9c69f272d1e9df2092269ac37c5c635f158e6833061c9c5b93d1b58ec2",
+  "html_sha256": "226fb8c2d6119d779f0aa15e7fb5e74c4a5f78f97a9d76b0bffe21dd84d3b941",
+  "html_bytes": 4534173,
+  "html_git_blob": "83357fc3a2af78465ee2e1b49b5ee1e0688cd2e4",
+  "scope": "Original Settings CP10.12–14 + center-origin pan/balance track fill; no native or DSP changes",
+  "status": "Browser tested candidate; no native release acceptance"
+}

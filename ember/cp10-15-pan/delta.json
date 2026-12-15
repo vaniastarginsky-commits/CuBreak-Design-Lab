@@ -1,0 +1,10 @@
+[
+  {
+    "old": "#app.cp08theme button.on{background:color-mix(in srgb,var(--a) 18%,var(--p));border-color:var(--a)}",
+    "new": "#app.cp08theme #modal.cp08 button.on:not(.step):not(.clip){background:color-mix(in srgb,var(--a) 18%,var(--p));border-color:var(--a)}"
+  },
+  {
+    "old": "function applyTheme(preview=false){let p=preview?d():prefs,t=themeOf(p),app=D('app');if(!t||!app)return;let vars={bg:t.bg,rail:t.panel,p:t.panel,p2:t.raised,line:t.border,fg:t.text,mut:t.muted,a:t.accent,onAccent:t.onAccent};for(let [k,v] of Object.entries(vars))app.style.setProperty('--'+k,v);app.classList.add('cp08theme');app.dataset.motion=p.ui.motion?'on':'off'}",
+    "new": "function applyTheme(preview=false){let p=preview?d():prefs,t=themeOf(p),app=D('app');if(!t||!app)return;let vars={bg:t.bg,rail:t.panel,p:t.panel,p2:t.raised,line:t.border,fg:t.text,mut:t.muted,a:t.accent,onAccent:t.onAccent};if(p.ui.theme==='ember'){for(let k of Object.keys(vars))app.style.removeProperty('--'+k);app.classList.remove('cp08theme')}else{for(let [k,v] of Object.entries(vars))app.style.setProperty('--'+k,v);app.classList.add('cp08theme')}app.dataset.motion=p.ui.motion?'on':'off'}"
+  }
+]

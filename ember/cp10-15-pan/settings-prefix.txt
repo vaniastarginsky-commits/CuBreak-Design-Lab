@@ -1,0 +1,20 @@
+
+<style>
+#app.settings1012-open{grid-template-rows:60px minmax(0,1fr) 57px!important}
+#app>.settings1012-frame{position:absolute;inset:0;width:1280px;height:800px;border:0;clip-path:inset(60px 0 0);z-index:1100;background:var(--bg)}
+#app>.settings1012-frame[hidden]{display:none!important}
+#modal.cp08.settings1012-hardware:not(.hidden){inset:60px 0 57px!important;padding:12px 15px;gap:8px}
+#modal.cp08.settings1012-hardware>.s08{display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 44px;gap:8px 10px}
+#modal.cp08.settings1012-hardware .s08nav{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:6px}
+#modal.cp08.settings1012-hardware .s08nav button{height:49px;min-height:49px;flex:none;text-align:left;padding:0 12px}
+#modal.cp08.settings1012-hardware .s08nav button:first-child{order:4}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(2){order:0}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(3){order:1}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(4){order:2}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(5){order:3}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(6){order:5}
+#modal.cp08.settings1012-hardware .s08nav button:nth-child(7){order:6}
+#modal.cp08.settings1012-hardware .s08nav button:last-child{order:7;margin-top:auto}
+#modal.cp08.settings1012-hardware .s08cols{grid-column:2;grid-row:1;min-height:0}
+#modal.cp08.settings1012-hardware .s08footer{grid-column:1/-1;grid-row:2}
+</style>
