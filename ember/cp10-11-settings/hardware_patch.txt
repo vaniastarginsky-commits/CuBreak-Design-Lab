@@ -25,7 +25,7 @@ const obs=new MutationObserver(()=>{
   for(const frame of document.querySelectorAll('iframe.screen1010')){
     if(frame.dataset.hardware1011)return
     const install=()=>{
-      if(!frame.contentDocument||frame.dataset.hardware1011)return
+      if(!frame.contentDocument?.querySelector(".nav")||frame.dataset.hardware1011)return
       frame.dataset.hardware1011='1'
       frame.contentDocument.addEventListener('click',e=>{
         const b=e.target.closest('.nav button')
