@@ -1,0 +1,9 @@
+
+<style id="cp108-settings-original">
+/* Restore CP09 Settings geometry only, without shrinking musical navigation. */
+#app:has(#modal.cp08:not(.hidden) .s08nav[aria-label="Settings pages"]){grid-template-rows:60px minmax(0,1fr) 57px!important}
+#app:has(#modal.cp08:not(.hidden) .s08nav[aria-label="Settings pages"]) #nav{min-height:57px}
+#app:has(#modal.cp08:not(.hidden) .s08nav[aria-label="Settings pages"]) #nav button{min-height:56px}
+#app:has(#modal.cp08:not(.hidden) .s08nav[aria-label="Settings pages"]) #ux99-launch{height:56px!important}
+#modal.cp08:not(.hidden):has(.s08nav[aria-label="Settings pages"]),#app:has(#modal.cp08:not(.hidden) .s08nav[aria-label="Settings pages"]) .s08shade{bottom:57px!important}
+</style>
